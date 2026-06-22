@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>minimapper.net</title>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3Q0RPB2WXD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-3Q0RPB2WXD');
+</script>
+
+<style>
+    body {
+        font-family: Verdana, Geneva, sans-serif;
+        background: #f9f9f9;
+        margin: 0;
+        padding: 0;
+        color: #000;
+        display: flex;
+        justify-content: center;
+    }
+
+    .container {
+        width: 50%;
+        min-width: 600px;
+        background: #ffffff;
+        padding: 20px;
+    }
+
+    .top-bar {
+        background: #cce0ff;
+        padding: 10px 20px;
+        border-bottom: 2px solid #99c2ff;
+    }
+
+    .top-bar a {
+        margin-right: 15px;
+        text-decoration: none;
+        color: #003366;
+        font-weight: bold;
+        font-size: 0.9rem;
+    }
+
+    .site-title {
+        font-weight: bold;
+        font-size: 1.4rem;
+        margin-right: 30px;
+    }
+
+    .divider {
+        height: 4px;
+        background: #99c2ff;
+        margin: 10px 0;
+    }
+
+    .intro {
+        padding: 20px 0;
+        font-size: 1rem;
+    }
+
+    .cards {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 15px;
+        padding: 0 0 20px 0;
+    }
+
+    .card {
+        border: 2px solid #0073e6;
+        width: 200px;
+        padding: 10px;
+        background: #fff;
+    }
+
+    .card h3 {
+        margin: 0 0 5px 0;
+        font-size: 1rem;
+        color: #003366;
+    }
+
+    /* Improved Image Styling */
+    .card img {
+        width: 100%;
+        display: block;
+        margin-bottom: 5px;
+        cursor: zoom-in; /* Indicates the image can be expanded */
+        transition: opacity 0.2s;
+    }
+
+    .card img:hover {
+        opacity: 0.8;
+    }
+
+    .card p {
+        margin: 0;
+        font-size: 0.85rem;
+    }
+    .card-divider {
+      border: none;
+      height: 2px;
+      background-color: #0073e6;
+      margin: 5px 0;
+    }
+
+    .card-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+    }
+
+    /* --- Lightbox / Expand Logic --- */
+    #lightbox {
+        display: none; /* Hidden by default */
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.85);
+        justify-content: center;
+        align-items: center;
+        cursor: zoom-out;
+    }
+
+    #lightbox img {
+        max-width: 90%;
+        max-height: 90%;
+        border: 3px solid white;
+        box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+</style>
+</head>
+<body>
+
+<div id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Expanded view">
+</div>
+
+<div class="container">
+    <div class="top-bar">
+        <a href="https://minimapper.net" class="site-title-link">
+          <span class="site-title">minimapper.net</span>
+        </a>
+        <a href="https://rtracker.minimapper.net">RTracker</a>
+        <a href="https://ogfstats.minimapper.net">OGF</a>
+	<a href="https://minimapper.net/docs/virestrom.html">Virestrom</a>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="intro">"doing everything everybody else does but bad"-2025</div>
+    <div class="intro">
+	Most of this site will be put towards things like my geofiction hobby and charts.
+	Some are already here such as OGFStats :)
+    </div>
+
+    <div class="cards">
+        <div class="card">
+	    <a class="card-link" href="https://rtracker.minimapper.net">
+            <h3>RTracker</h3>
+	    </a>
+            <hr class="card-divider">
+            <img src="/images/rtracker.png" alt="RTracker Home Page" onclick="expandImage(this, event)">
+            <hr class="card-divider">
+            <a class="card-link" href="https://rtracker.minimapper.net">
+                <p>imagine rolimons but like, not that good</p>
+            </a>
+        </div>
+
+        <div class="card">
+	    <a class="card-link" href="https://ogfstats.minimapper.net">
+            <h3>OGFStats</h3>
+	    </a>
+            <hr class="card-divider">
+            <img src="/images/ogfstats.png" alt="OGFStats Leaderboards Page" onclick="expandImage(this, event)">
+            <hr class="card-divider">
+            <a class="card-link" href="https://ogfstats.minimapper.net">
+	    <p>stats dashboard for OGF</p>
+	    </a>
+        </div>
+    </div>
+
+    <div class="divider" style="height: 2px;"></div>
+</div>
+
+<script>
+    function expandImage(imgElement, event) {
+        // Prevent the link from firing if the image is inside an <a> tag
+        event.preventDefault(); 
+        
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        
+        lightboxImg.src = imgElement.src;
+        lightbox.style.display = 'flex';
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
